@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>그래퍼스 유형문화유산 기록 촬영</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700;900&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #7a4f2d;
+    --primary-dark: #5c3a1e;
+    --primary-light: rgba(122,79,45,0.07);
+    --border: rgba(122,79,45,0.2);
+    --ink: #2a1f14;
+    --paper: #fdfaf6;
+    --mid: #7a6a5a;
+    --light: #ede5d8;
+    --done: #7a4f2d;
+    --done-bg: rgba(122,79,45,0.07);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Noto Sans KR', sans-serif;
+    min-height: 100vh;
+    background-image: repeating-linear-gradient(0deg, transparent, transparent 27px, rgba(122,79,45,0.04) 27px, rgba(122,79,45,0.04) 28px);
+  }
+  .container { max-width: 800px; margin: 0 auto; padding: 48px 24px 80px; }
+
+  /* 헤더 */
+  .header { border-top: 3px solid var(--primary); padding: 28px 0 24px; margin-bottom: 12px; }
+  .header-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+  .logo { font-size: 22px; font-weight: 700; color: #1269a8; letter-spacing: -0.5px; }
+  .header-tag {
+    font-size: 10px; font-weight: 700; letter-spacing: 2px;
+    color: var(--paper); background: var(--primary);
+    padding: 3px 10px; border-radius: 2px;
+  }
+  .header-label { font-size: 11px; letter-spacing: 2px; color: var(--primary); margin-bottom: 8px; font-weight: 500; }
+  .header h1 { font-family: 'Noto Serif KR', serif; font-size: 28px; font-weight: 900; line-height: 1.25; color: var(--ink); }
+  .header-sub { font-size: 13px; color: var(--mid); margin-top: 8px; font-weight: 300; line-height: 1.7; }
+  .header-divider { border: none; border-top: 3px solid var(--primary); margin-top: 20px; }
+
+  /* 사고 흐름 */
+  .flow { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 0; margin: 24px 0 32px; background: var(--primary); border-radius: 4px; padding: 16px 20px; }
+  .flow-item { color: #fff; font-size: 13px; font-weight: 500; display: flex; align-items: center; gap: 8px; }
+  .flow-item span { font-size: 10px; color: rgba(255,255,255,0.55); font-weight: 300; }
+  .flow-arrow { color: rgba(255,255,255,0.45); font-size: 14px; margin: 0 8px; }
+  .flow-label { font-size: 10px; color: rgba(255,255,255,0.4); margin-left: 16px; font-weight: 300; }
+
+  /* 촬영 정보 */
+  .info-section { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 32px; padding: 20px; border: 1px solid var(--border); border-radius: 4px; background: var(--primary-light); }
+  @media (max-width: 560px) { .info-section { grid-template-columns: 1fr; } }
+  .info-field { display: flex; flex-direction: column; gap: 5px; }
+  .info-label { font-size: 10px; font-weight: 500; color: var(--primary); letter-spacing: 1px; }
+  .info-input { border: none; border-bottom: 1px solid var(--border); background: transparent; font-family: 'Noto Sans KR', sans-serif; font-size: 14px; font-weight: 500; color: var(--ink); padding: 4px 0; outline: none; transition: border-color 0.2s; width: 100%; }
+  .info-input::placeholder { color: rgba(122,79,45,0.3); font-weight: 300; font-size: 13px; }
+  .info-input:focus { border-bottom-color: var(--primary); }
+
+  /* 진행 바 */
+  .progress-wrap { margin-bottom: 32px; }
+  .progress-bar { height: 4px; background: var(--light); border-radius: 2px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--primary); border-radius: 2px; transition: width 0.35s ease; width: 0%; }
+  .progress-text { font-size: 11px; color: var(--mid); margin-top: 6px; display: flex; justify-content: space-between; }
+
+  /* 섹션 */
+  .section { margin-bottom: 36px; }
+  .section-header { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 2px solid var(--primary); }
+  .section-num { font-family: 'Noto Serif KR', serif; font-size: 20px; font-weight: 900; color: var(--primary); line-height: 1; min-width: 28px; }
+  .section-title { font-family: 'Noto Serif KR', serif; font-size: 16px; font-weight: 700; color: var(--ink); }
+  .section-badge { margin-left: auto; font-size: 10px; background: var(--primary); color: white; padding: 2px 8px; border-radius: 2px; letter-spacing: 1px; font-weight: 500; }
+
+  /* 체크 아이템 */
+  .item { display: flex; align-items: flex-start; gap: 12px; padding: 11px 8px; border-bottom: 1px dashed var(--border); cursor: pointer; transition: background 0.15s; border-radius: 3px; }
+  .item:hover { background: var(--primary-light); }
+  .item:last-child { border-bottom: none; }
+  .item.checked { background: var(--done-bg); }
+
+  .checkbox { width: 20px; height: 20px; border: 2px solid var(--border); border-radius: 3px; flex-shrink: 0; margin-top: 1px; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+  .item.checked .checkbox { background: var(--done); border-color: var(--done); }
+  .item.checked .checkbox::after { content: '✓'; color: white; font-size: 12px; font-weight: 700; }
+
+  .item-content { flex: 1; }
+  .item-title { font-size: 13px; font-weight: 500; line-height: 1.4; transition: color 0.2s; }
+  .item.checked .item-title { color: var(--mid); text-decoration: line-through; text-decoration-color: rgba(122,79,45,0.3); }
+  .item-desc { font-size: 11px; color: var(--mid); margin-top: 2px; font-weight: 300; line-height: 1.5; }
+  .item.checked .item-desc { color: rgba(122,79,45,0.35); }
+
+  /* 구도 크기 */
+  .size-section { margin-bottom: 28px; border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
+  .size-header { background: var(--primary); color: white; padding: 12px 18px; font-family: 'Noto Serif KR', serif; font-size: 14px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
+  .size-header span { font-size: 11px; color: rgba(255,255,255,0.5); font-weight: 300; }
+  .size-items { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); }
+  @media (max-width: 480px) { .size-items { grid-template-columns: repeat(2, 1fr); } }
+  .size-item { background: var(--paper); padding: 14px 12px; text-align: center; cursor: pointer; transition: background 0.2s; }
+  .size-item:hover { background: var(--primary-light); }
+  .size-item.checked { background: var(--done-bg); }
+  .size-icon { font-size: 18px; margin-bottom: 6px; display: block; transition: opacity 0.2s; }
+  .size-item.checked .size-icon { opacity: 0.4; }
+  .size-name { font-size: 12px; font-weight: 700; display: block; margin-bottom: 2px; transition: color 0.2s; }
+  .size-item.checked .size-name { color: var(--mid); }
+  .size-desc { font-size: 10px; color: var(--mid); font-weight: 300; }
+
+  /* 경고 */
+  .warning { background: rgba(192,57,43,0.05); border: 1px solid rgba(192,57,43,0.25); border-radius: 4px; padding: 18px 20px; margin-bottom: 28px; }
+  .warning-title { font-family: 'Noto Serif KR', serif; font-size: 14px; font-weight: 700; color: #c0392b; margin-bottom: 12px; }
+  .warning-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  @media (max-width: 480px) { .warning-list { grid-template-columns: 1fr; } }
+  .warning-item { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+  .w-check { width: 18px; height: 18px; border: 2px solid rgba(192,57,43,0.4); border-radius: 3px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+  .warning-item.checked .w-check { background: var(--primary); border-color: var(--primary); }
+  .warning-item.checked .w-check::after { content: '✓'; color: white; font-size: 11px; font-weight: 700; }
+  .w-text { font-size: 12px; font-weight: 500; color: var(--ink); transition: color 0.2s; }
+  .warning-item.checked .w-text { color: var(--mid); text-decoration: line-through; }
+
+  /* 버튼 */
+  .actions { display: flex; gap: 10px; justify-content: center; margin-top: 36px; }
+  .btn { padding: 10px 28px; font-family: 'Noto Sans KR', sans-serif; font-size: 13px; cursor: pointer; border-radius: 3px; transition: all 0.2s; font-weight: 500; }
+  .btn-reset { background: transparent; border: 1px solid var(--mid); color: var(--mid); }
+  .btn-reset:hover { border-color: var(--primary); color: var(--primary); }
+  .btn-all { background: var(--primary); border: 1px solid var(--primary); color: white; }
+  .btn-all:hover { background: var(--primary-dark); border-color: var(--primary-dark); }
+
+  /* 모달 */
+  .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(42,31,20,0.5); z-index: 1000; align-items: center; justify-content: center; }
+  .modal-overlay.active { display: flex; }
+  .modal { background: var(--paper); border: 2px solid var(--primary); border-radius: 4px; padding: 28px 32px; max-width: 320px; width: 90%; text-align: center; }
+  .modal-title { font-family: 'Noto Serif KR', serif; font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+  .modal-desc { font-size: 12px; color: var(--mid); margin-bottom: 24px; line-height: 1.6; }
+  .modal-buttons { display: flex; gap: 10px; justify-content: center; }
+  .modal-btn { padding: 9px 24px; font-family: 'Noto Sans KR', sans-serif; font-size: 13px; font-weight: 500; cursor: pointer; border-radius: 3px; transition: all 0.2s; }
+  .modal-btn-cancel { background: transparent; border: 1px solid var(--mid); color: var(--mid); }
+  .modal-btn-cancel:hover { border-color: var(--ink); color: var(--ink); }
+  .modal-btn-confirm { background: var(--primary); border: 1px solid var(--primary); color: white; }
+  .modal-btn-confirm:hover { background: var(--primary-dark); }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <div class="header-top">
+      <span class="logo">graphers</span>
+      <span class="header-tag">유형문화유산</span>
+    </div>
+    <div class="header-label">문화유산 기록 촬영 필드 가이드</div>
+    <h1>유형문화유산<br>기록 촬영 베이직</h1>
+    <div class="header-sub">건축물·구조물·유물 — 공간을 읽는 순서로 기록합니다</div>
+    <hr class="header-divider">
+  </div>
+
+  <div class="info-section">
+    <div class="info-field">
+      <label class="info-label">촬영자</label>
+      <input class="info-input" id="infoName" type="text" placeholder="이름 입력" oninput="saveInfo()">
+    </div>
+    <div class="info-field">
+      <label class="info-label">촬영 날짜</label>
+      <input class="info-input" id="infoDate" type="date" oninput="saveInfo()">
+    </div>
+    <div class="info-field">
+      <label class="info-label">기록 대상</label>
+      <input class="info-input" id="infoPlace" type="text" placeholder="유산명 입력" oninput="saveInfo()">
+    </div>
+  </div>
+
+  <div class="flow">
+    <div class="flow-item">입지 <span>어디에 있나</span></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-item">전체 <span>무엇인가</span></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-item">구조 <span>어떻게 만들었나</span></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-item">디테일 <span>무엇으로 만들었나</span></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-item">현재 <span>지금 상태는</span></div>
+    <div class="flow-label">— 공간을 읽는 순서</div>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-text">
+      <span id="progressText">0 / 0 완료</span>
+      <span id="progressPct">0%</span>
+    </div>
+  </div>
+
+  <!-- 01 입지와 환경 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <span class="section-title">입지와 환경</span>
+      <span class="section-badge">MUST</span>
+    </div>
+    <div class="item" onclick="toggleItem(this)">
+      <div class="checkbox"></div>
+      <div class="item-content">
+        <div class="item-title">명칭 · 지정 표석 · 안내판</div>
+        <div class="item-desc">문화재 지정 번호와 명칭이 확인되는 사진. 공공기관 납품 시 반드시 필요.</div>
+      </div>
+    </div>
+    <div class="item" onclick="toggleItem(this)">
+      <div class="checkbox"></div>
+      <div class="item-content">
+        <div class="item-title">주변 환경 · 지형과의 관계</div>
+        <div class="item-desc">산·강·마을 등 입지 맥락. 왜 여기에 세워졌는지를 보여주는 사진.</div>
+      </div>
+    </div>
+    <div class="item" onclick="toggleItem(this)">
+      <div class="checkbox"></div>
+      <div class="item-content">
+        <div class="item-title">진입로 · 입구 · 문루</div>
+        <div class="item-desc">공간의 시작점. 방문자가 처음 만나는 장면.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 02 전체 외관 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <span class="section-title">전체 외관</span>
+      <span class="section-badge">MUST</span>
+    </div>
+    <div class="item" onclick="toggleItem(this)">
+      <div class="checkbox"></div>
+      <div class="item-content">
+        <div class="item-title">정면 전경 — 전체가 들어오는 넓은 구도</div>
+        <div class="item-desc">건물·구조물 전체가 보이는 기준 사진. 수직 왜곡 최소화.</div>
+      </div>
+    </div>
+    <div class="item" onclick="toggleItem(this)">
+      <div class="checkbox"></div>
+      <div class="item-content">
+        <div class="item-title">측면 · 후면 · 사각 구도</div>
+        <div class="item-desc">최소 2방향 이상. 입체적 형태와 규모 파악을 위해 필수.</div>
+      </div>
+    </div>
+    <div class="item" onclick="toggleItem(this)">
+      <div class="checkbox"></div>
+      <div class="item-content">
+        <div class="item-title">빛 방향에 따른 외관 변화</div>
+        <div class="item-desc">오전·오후 또는 순광·역광. 같은 건물도 빛에 따라 다른 정보가 담김.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 03 구조와 건축 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <span class="section-title">구조와 건축적 특징</span>
+      <span class="section-badge">MUST</span>
+    </div>
+    <div class="item" onclick="toggleItem(this)">
+      <div class="checkbox"></div>
+      <div class="item-content">
+        <div class="item-title">지붕 형태 · 처마선</div>
+        <div class="item-desc">맞배·팔작·우진각 등 지붕 형식이 명확히 보이는 구도.</div>
+      </div>
+    </div>
+    <div class="item" onclick="toggleItem(this)">
+      <div class="checkbox"></div>
+      <div class="item-content">
+        <div class="item-title">기둥 · 공포 · 보 구조</div>
+        <div class="item-desc">목구조의 핵심 부재. 학술 자료로 가장 많이 활용되는 부분.</div>
+      </div>
+    </div>
+    <div class="item" onclick="toggleItem(this)">
+      <div class="checkbox"></div>
+      <div class="item-content">
+        <div class="item-title">기단 · 초석 · 바닥</div>
+        <div class="item-desc">건물의 뿌리 부분. 시대 양식과 보존 상태 확인에 중요.</div>
+      </div>
+    </div>
+    <div class="item" onclick="toggleItem(this)">
+      <div class="checkbox"></div>
+      <div class="item-content">
+        <div class="item-title">내부 공간 · 천장 구조</div>
+        <div class="item-desc">진입 가능한 경우. 내부 빛 환경과 공간 구성 기록.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 04 재료와 디테일 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <span class="section-title">재료와 디테일</span>
+      <span class="section-badge">DETAIL</span>
+    </div>
+    <div class="item" onclick="toggleItem(this)">
+      <div class="checkbox"></div>
+      <div class="item-content">
+        <div class="item-title">단청 · 문양 · 장식</div>
+        <div class="item-desc">색상과 패턴이 정확히 담기도록. 색온도 주의.</div>
+      </div>
+    </div>
+    <div class="item" onclick="toggleItem(this)">
+      <div class="checkbox"></div>
+      <div class="item-content">
+        <div class="item-title">돌 · 목재 · 기와 질감</div>
+        <div class="item-desc">재료의 나이와 상태를 담는 클로즈업. 보존 기록 자료.</div>
+      </div>
+    </div>
+    <div class="item" onclick="toggleItem(this)">
+      <div class="checkbox"></div>
+      <div class="item-content">
+        <div class="item-title">문 · 창호 · 금속 부재</div>
+        <div class="item-desc">개폐 방식, 경첩, 자물쇠 등 세부 요소.</div>
+      </div>
+    </div>
+    <div class="item" onclick="toggleItem(this)">
+      <div class="checkbox"></div>
+      <div class="item-content">
+        <div class="item-title">비문 · 현판 · 명문</div>
+        <div class="item-desc">글씨가 읽힐 수 있도록 정면에서 평행하게. 그늘진 곳은 보조광 활용.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 05 현재 상태 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <span class="section-title">현재 상태 기록</span>
+      <span class="section-badge">CONTEXT</span>
+    </div>
+    <div class="item" onclick="toggleItem(this)">
+      <div class="checkbox"></div>
+      <div class="item-content">
+        <div class="item-title">보존 · 훼손 · 노후 상태</div>
+        <div class="item-desc">균열, 탈락, 변형 등 현재 상태를 객관적으로 기록. 복원 전후 비교 자료.</div>
+      </div>
+    </div>
+    <div class="item" onclick="toggleItem(this)">
+      <div class="checkbox"></div>
+      <div class="item-content">
+        <div class="item-title">사람과 공간의 관계 — 현재 사용 모습</div>
+        <div class="item-desc">지금도 살아있는 공간임을 보여주는 장면. SNS·홍보 활용도 높음.</div>
+      </div>
+    </div>
+    <div class="item" onclick="toggleItem(this)">
+      <div class="checkbox"></div>
+      <div class="item-content">
+        <div class="item-title">계절 · 시간대 분위기</div>
+        <div class="item-desc">가능하면 다른 빛 조건에서 추가 확보. 같은 공간의 다른 표정.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 구도 크기 -->
+  <div class="size-section">
+    <div class="size-header">
+      구도 크기 — 4가지가 있어야 기록이 완성됩니다
+      <span>촬영 전 확인</span>
+    </div>
+    <div class="size-items">
+      <div class="size-item" onclick="toggleSize(this)">
+        <span class="size-icon">🏛️</span>
+        <span class="size-name">전경 구도</span>
+        <span class="size-desc">전체 외관</span>
+      </div>
+      <div class="size-item" onclick="toggleSize(this)">
+        <span class="size-icon">🪟</span>
+        <span class="size-name">중간 구도</span>
+        <span class="size-desc">구조·부재</span>
+      </div>
+      <div class="size-item" onclick="toggleSize(this)">
+        <span class="size-icon">✋</span>
+        <span class="size-name">클로즈업</span>
+        <span class="size-desc">문양·장식</span>
+      </div>
+      <div class="size-item" onclick="toggleSize(this)">
+        <span class="size-icon">🔍</span>
+        <span class="size-name">디테일</span>
+        <span class="size-desc">재료·질감</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 경고 -->
+  <div class="warning">
+    <div class="warning-title">기록 완료 전 반드시 확인 — 나중에 다시 찍을 수 없는 것들</div>
+    <div class="warning-list">
+      <div class="warning-item" onclick="toggleWarning(this)">
+        <div class="w-check"></div><span class="w-text">명칭·지정 표석 확인 사진</span>
+      </div>
+      <div class="warning-item" onclick="toggleWarning(this)">
+        <div class="w-check"></div><span class="w-text">정면 + 측면 전경 모두 확보</span>
+      </div>
+      <div class="warning-item" onclick="toggleWarning(this)">
+        <div class="w-check"></div><span class="w-text">구조 부재 (기둥·공포·기단)</span>
+      </div>
+      <div class="warning-item" onclick="toggleWarning(this)">
+        <div class="w-check"></div><span class="w-text">현판·비문 판독 가능한 사진</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="btn btn-reset" onclick="confirmReset()">초기화</button>
+    <button class="btn btn-all" onclick="checkAll()">전체 완료</button>
+  </div>
+
+</div>
+
+<div class="modal-overlay" id="resetModal">
+  <div class="modal">
+    <div class="modal-title">초기화할까요?</div>
+    <div class="modal-desc">모든 체크와 촬영 정보가<br>삭제됩니다.</div>
+    <div class="modal-buttons">
+      <button class="modal-btn modal-btn-cancel" onclick="closeModal()">취소</button>
+      <button class="modal-btn modal-btn-confirm" onclick="doReset()">초기화</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const KEY = 'graphers-tangible-v1';
+
+  function save() {
+    const state = {
+      items: [...document.querySelectorAll('.item')].map(el => el.classList.contains('checked')),
+      sizes: [...document.querySelectorAll('.size-item')].map(el => el.classList.contains('checked')),
+      warnings: [...document.querySelectorAll('.warning-item')].map(el => el.classList.contains('checked'))
+    };
+    localStorage.setItem(KEY, JSON.stringify(state));
+  }
+
+  function saveInfo() {
+    const info = {
+      name: document.getElementById('infoName').value,
+      date: document.getElementById('infoDate').value,
+      place: document.getElementById('infoPlace').value
+    };
+    localStorage.setItem(KEY + '-info', JSON.stringify(info));
+  }
+
+  function load() {
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (raw) {
+        const state = JSON.parse(raw);
+        document.querySelectorAll('.item').forEach((el, i) => { if (state.items?.[i]) el.classList.add('checked'); });
+        document.querySelectorAll('.size-item').forEach((el, i) => { if (state.sizes?.[i]) el.classList.add('checked'); });
+        document.querySelectorAll('.warning-item').forEach((el, i) => { if (state.warnings?.[i]) el.classList.add('checked'); });
+      }
+    } catch(e) {}
+    try {
+      const rawInfo = localStorage.getItem(KEY + '-info');
+      if (rawInfo) {
+        const info = JSON.parse(rawInfo);
+        document.getElementById('infoName').value = info.name || '';
+        document.getElementById('infoDate').value = info.date || '';
+        document.getElementById('infoPlace').value = info.place || '';
+      }
+    } catch(e) {}
+  }
+
+  function toggleItem(el) { el.classList.toggle('checked'); updateProgress(); save(); }
+  function toggleSize(el) { el.classList.toggle('checked'); save(); }
+  function toggleWarning(el) { el.classList.toggle('checked'); save(); }
+
+  function updateProgress() {
+    const all = document.querySelectorAll('.item');
+    const done = document.querySelectorAll('.item.checked');
+    const pct = Math.round(done.length / all.length * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressText').textContent = done.length + ' / ' + all.length + ' 완료';
+    document.getElementById('progressPct').textContent = pct + '%';
+  }
+
+  function confirmReset() { document.getElementById('resetModal').classList.add('active'); }
+  function closeModal() { document.getElementById('resetModal').classList.remove('active'); }
+  function doReset() {
+    document.querySelectorAll('.item.checked, .size-item.checked, .warning-item.checked').forEach(el => el.classList.remove('checked'));
+    document.getElementById('infoName').value = '';
+    document.getElementById('infoDate').value = '';
+    document.getElementById('infoPlace').value = '';
+    localStorage.removeItem(KEY);
+    localStorage.removeItem(KEY + '-info');
+    updateProgress();
+    closeModal();
+  }
+
+  function checkAll() {
+    document.querySelectorAll('.item, .size-item, .warning-item').forEach(el => el.classList.add('checked'));
+    updateProgress();
+    save();
+  }
+
+  load();
+  updateProgress();
+</script>
+</body>
+</html>
